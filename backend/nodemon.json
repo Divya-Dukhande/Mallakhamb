@@ -1,0 +1,9 @@
+﻿{
+  "watch": ["."],
+  "ext": "js,cjs,mjs",
+  "ignore": [
+    "node_modules/**",
+    "uploads/**",
+    "analysis_outputs/**"
+  ]
+}

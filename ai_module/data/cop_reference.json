@@ -1,0 +1,458 @@
+
+{
+  "project": "Mallakhamb AI-Based Video Analysis",
+  "reference": {
+    "document": "MFI Code of Points",
+    "edition": "November 2022",
+    "source": "User-provided official Code of Points PDF",
+    "note": "Element names and difficulty categories are transcribed from the official difficulty tables. Minor spacing and OCR formatting have been normalised."
+  },
+  "difficulty_values": {
+    "A": 0.20,
+    "B": 0.40,
+    "C": 0.60
+  },
+  "apparatus": {
+    "rope": {
+      "mounts": [
+        {
+          "name": "Simple Climb",
+          "category": "A",
+          "cop_page": 49
+        },
+        {
+          "name": "Jump & Catch",
+          "category": "A",
+          "cop_page": 49
+        },
+        {
+          "name": "Jump to Straddle L Hold",
+          "category": "A",
+          "cop_page": 49
+        },
+        {
+          "name": "Free Climb 4 Steps (Legs position optional)",
+          "category": "B",
+          "cop_page": 49
+        },
+        {
+          "name": "Shidi Climb 4 Steps",
+          "category": "B",
+          "cop_page": 49
+        },
+        {
+          "name": "Vel Climbing One Hand Support",
+          "category": "B",
+          "cop_page": 49
+        },
+        {
+          "name": "Jump to ½ Turn Straddle L",
+          "category": "B",
+          "cop_page": 49
+        },
+        {
+          "name": "Front Salto Catch",
+          "category": "C",
+          "cop_page": 49
+        },
+        {
+          "name": "Full Turn Catch (Legs position optional)",
+          "category": "C",
+          "cop_page": 49
+        }
+      ],
+      "dismounts": [
+        {
+          "name": "Mayurphankhi",
+          "category": "A",
+          "cop_page": 50
+        },
+        {
+          "name": "Sadhi Udi to Dismount",
+          "category": "A",
+          "cop_page": 50
+        },
+        {
+          "name": "Frog Jump",
+          "category": "A",
+          "cop_page": 50
+        },
+        {
+          "name": "Mayurphankhi ½ Turn",
+          "category": "B",
+          "cop_page": 50
+        },
+        {
+          "name": "Guru Pakad Dismount",
+          "category": "B",
+          "cop_page": 50
+        },
+        {
+          "name": "Mayurphankhi Full Turn Dismount",
+          "category": "C",
+          "cop_page": 50
+        },
+        {
+          "name": "Lower Cross Back Salto",
+          "category": "C",
+          "cop_page": 50
+        },
+        {
+          "name": "Straddle Back Salto",
+          "category": "C",
+          "cop_page": 50
+        },
+        {
+          "name": "1 Leg / Both Leg Rickab Back Salto / ½ Turn",
+          "category": "C",
+          "cop_page": 50
+        },
+        {
+          "name": "Bajrang ½ Turn, Front Salto",
+          "category": "C",
+          "cop_page": 50
+        }
+      ]
+    },
+    "pole": {
+      "mounts": [
+        {
+          "name": "Sadhi Udi & its variations",
+          "category": "A",
+          "cop_page": 24
+        },
+        {
+          "name": "Nakikas Mount",
+          "category": "A",
+          "cop_page": 24
+        },
+        {
+          "name": "Ghoda Mount",
+          "category": "A",
+          "cop_page": 24
+        },
+        {
+          "name": "One Leg Take Off",
+          "category": "A",
+          "cop_page": 24
+        },
+        {
+          "name": "Khanda Mount",
+          "category": "A",
+          "cop_page": 24
+        },
+        {
+          "name": "Bagli Tedhi",
+          "category": "A",
+          "cop_page": 24
+        },
+        {
+          "name": "Bagli Aadhi",
+          "category": "A",
+          "cop_page": 24
+        },
+        {
+          "name": "Side Back Salto Catch",
+          "category": "B",
+          "cop_page": 24
+        },
+        {
+          "name": "Kasav Aadhi Mount",
+          "category": "B",
+          "cop_page": 24
+        },
+        {
+          "name": "Ghoda Khalchi",
+          "category": "B",
+          "cop_page": 24
+        },
+        {
+          "name": "Khanda Mount - Free",
+          "category": "B",
+          "cop_page": 24
+        },
+        {
+          "name": "Jump to Bajrangi Hold at Head Height",
+          "category": "B",
+          "cop_page": 24
+        },
+        {
+          "name": "Clear Armpit Mount",
+          "category": "B",
+          "cop_page": 24
+        },
+        {
+          "name": "Back Salto - Backward",
+          "category": "C",
+          "cop_page": 24
+        },
+        {
+          "name": "Forehead Mount - Straight Hands & Body",
+          "category": "C",
+          "cop_page": 24
+        },
+        {
+          "name": "Front Catch",
+          "category": "C",
+          "cop_page": 24
+        },
+        {
+          "name": "Jump to Guru Pakad Hold at Head Height",
+          "category": "C",
+          "cop_page": 24
+        },
+        {
+          "name": "Kasav Pakad ½ Turn Tedhi",
+          "category": "C",
+          "cop_page": 24
+        }
+      ],
+      "dismounts": [
+        {
+          "name": "Binhati Udi",
+          "category": "A",
+          "cop_page": 25
+        },
+        {
+          "name": "Mayurphankhi",
+          "category": "A",
+          "cop_page": 25
+        },
+        {
+          "name": "Bandar Udi",
+          "category": "A",
+          "cop_page": 25
+        },
+        {
+          "name": "Hatacha Phara Cut",
+          "category": "A",
+          "cop_page": 25
+        },
+        {
+          "name": "Mayurasan Cut",
+          "category": "A",
+          "cop_page": 25
+        },
+        {
+          "name": "Binhati Udi ½ Turn",
+          "category": "B",
+          "cop_page": 25
+        },
+        {
+          "name": "Bandar Udi ½ Turn",
+          "category": "B",
+          "cop_page": 25
+        },
+        {
+          "name": "Mayurphankhi ½ Turn",
+          "category": "B",
+          "cop_page": 25
+        },
+        {
+          "name": "Short Arm Cut",
+          "category": "B",
+          "cop_page": 25
+        },
+        {
+          "name": "One Hand Mayurasan Cut",
+          "category": "B",
+          "cop_page": 25
+        },
+        {
+          "name": "Potacha Tajwa Kalat / Cut",
+          "category": "B",
+          "cop_page": 25
+        },
+        {
+          "name": "Binhati Udi Full Turn",
+          "category": "C",
+          "cop_page": 25
+        },
+        {
+          "name": "Binhati Udi Gainer Back",
+          "category": "C",
+          "cop_page": 25
+        },
+        {
+          "name": "Front Salto",
+          "category": "C",
+          "cop_page": 25
+        },
+        {
+          "name": "Mayurphankhi Full Turn",
+          "category": "C",
+          "cop_page": 25
+        },
+        {
+          "name": "Bandar Gainer Back",
+          "category": "C",
+          "cop_page": 25
+        },
+        {
+          "name": "Bajrang Front / Back Salto, Gainer Back",
+          "category": "C",
+          "cop_page": 25
+        },
+        {
+          "name": "Gainer Front Salto",
+          "category": "C",
+          "cop_page": 25
+        },
+        {
+          "name": "Mayurasan Front Salto",
+          "category": "C",
+          "cop_page": 25
+        },
+        {
+          "name": "Handstand Push Back Salto",
+          "category": "C",
+          "cop_page": 25
+        },
+        {
+          "name": "Straight Hand Mayurasan Kalat",
+          "category": "C",
+          "cop_page": 25
+        }
+      ]
+    }
+  },
+  "execution_criteria": [
+    {
+      "criterion": "Technique",
+      "cop_page": 22
+    },
+    {
+      "criterion": "Maximum range of movements (Amplitude)",
+      "cop_page": 22
+    },
+    {
+      "criterion": "Proper posture",
+      "cop_page": 22
+    },
+    {
+      "criterion": "Controlled body movements",
+      "cop_page": 22
+    },
+    {
+      "criterion": "Exactness of phases during turning movements",
+      "cop_page": 22
+    },
+    {
+      "criterion": "Height and flight/amplitude of catches",
+      "cop_page": 22
+    },
+    {
+      "criterion": "Proper position and direction after catch",
+      "cop_page": 22
+    },
+    {
+      "criterion": "Dismount with steady and perfect landing",
+      "cop_page": 22
+    },
+    {
+      "criterion": "Preciseness in the whole performance",
+      "cop_page": 22
+    },
+    {
+      "criterion": "Speed of the set",
+      "cop_page": 22
+    }
+  ],
+  "minor_execution_deductions": [
+    {
+      "rule": "Improper Body Posture",
+      "deduction": 0.10,
+      "cop_page": 22
+    },
+    {
+      "rule": "Not stretched palms and legs",
+      "deduction": 0.10,
+      "cop_page": 22
+    },
+    {
+      "rule": "Bending the palms/elbows/knees",
+      "deduction": 0.10,
+      "cop_page": 22
+    },
+    {
+      "rule": "Unnecessary separation of hands and leg",
+      "deduction": 0.10,
+      "cop_page": 22
+    },
+    {
+      "rule": "Improper final position",
+      "deduction": 0.10,
+      "cop_page": 22
+    },
+    {
+      "rule": "Unessential pause for more than 2 Seconds",
+      "deduction": 0.10,
+      "cop_page": 22
+    },
+    {
+      "rule": "Unnecessary touches to the Apparatus",
+      "deduction": 0.10,
+      "cop_page": 22
+    },
+    {
+      "rule": "Low height and flight at mounts and dismounts",
+      "deduction": 0.10,
+      "cop_page": 22
+    },
+    {
+      "rule": "Technically improper turning movements",
+      "deduction": 0.10,
+      "cop_page": 22
+    },
+    {
+      "rule": "Low Amplitude",
+      "deduction": 0.10,
+      "cop_page": 22
+    },
+    {
+      "rule": "Slight touch of hands or legs to the ground/mats",
+      "deduction": "Up to 0.20",
+      "cop_page": 22
+    },
+    {
+      "rule": "Extra swing where not required",
+      "deduction": "Up to 0.20",
+      "cop_page": 22
+    },
+    {
+      "rule": "Improper/Slipped Catches",
+      "deduction": "Up to 0.20",
+      "cop_page": 22
+    },
+    {
+      "rule": "Too low height and flight at mount and dismounts",
+      "deduction": "Up to 0.20",
+      "cop_page": 22
+    },
+    {
+      "rule": "Tuck, pike or hollow, where not required",
+      "deduction": "Up to 0.20",
+      "cop_page": 22
+    },
+    {
+      "rule": "Unnecessary break in the continuity of elements",
+      "deduction": "Up to 0.20",
+      "cop_page": 22
+    }
+  ],
+  "assessment_policy": {
+    "human_judge_has_final_authority": true,
+    "ai_can_assign_official_deductions": false,
+    "ai_can_confirm_element_correctness_from_pose_detection_alone": false,
+    "required_output": [
+      "observed movement",
+      "candidate official element",
+      "difficulty category",
+      "timestamped visual evidence",
+      "measured posture observations",
+      "visibility and camera limitations",
+      "judge verification status"
+    ],
+    "important_note": "The Code of Points does not define numerical joint-angle thresholds for these observations. Do not invent thresholds or automatically apply deductions. AI findings are decision-support observations for human review."
+  }
+}

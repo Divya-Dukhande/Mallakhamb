@@ -1,0 +1,39 @@
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+git status --short
+# Environment variables and secrets
+.env
+.env.*
+
+# IDE files
+.vscode/
+
+# Generated outputs
+outputs/
+*.log
+
+# Large video files
+*.mp4
+*.mov
+*.avi
+
+# Node dependencies
+node_modules/
+
+# Build files
+dist/
+build/
+
+# Mallakhamb generated files
+backend/uploads/
+backend/analysis_outputs/
+
+# Allow example environment configuration
+!.env.example

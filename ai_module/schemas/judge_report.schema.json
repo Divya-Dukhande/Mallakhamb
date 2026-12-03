@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mallakhamb-ai.local/schemas/judge_report.schema.json",
+  "title": "Mallakhamb AI Judge Decision-Support Report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "processing_status",
+    "error_message",
+    "video_metadata",
+    "apparatus",
+    "category",
+    "category_detection",
+    "identified_element",
+    "identification_confidence",
+    "overall_assessment_status",
+    "judge_report",
+    "positive_observations",
+    "posture_observations",
+    "movement_and_balance_observations",
+    "hold_observations",
+    "possible_faults",
+    "timestamps",
+    "cop_references",
+    "evidence_paths",
+    "video_quality_limitations",
+    "overall_summary",
+    "human_verification_requirements"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "processing_status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "completed_with_limitations",
+        "failed"
+      ]
+    },
+    "error_message": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "video_metadata": {
+      "type": "object",
+      "required": [
+        "video_id",
+        "filename",
+        "width",
+        "height",
+        "orientation",
+        "fps",
+        "total_frames",
+        "duration_seconds",
+        "duration_label",
+        "validation_status",
+        "validation_warnings"
+      ],
+      "properties": {
+        "video_id": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "portrait",
+            "landscape",
+            "square",
+            "unknown"
+          ]
+        },
+        "fps": {
+          "type": "number"
+        },
+        "total_frames": {
+          "type": "integer"
+        },
+        "duration_seconds": {
+          "type": "number"
+        },
+        "duration_label": {
+          "type": "string"
+        },
+        "validation_status": {
+          "type": "string"
+        },
+        "validation_warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "apparatus": {
+      "type": "string",
+      "enum": [
+        "Rope",
+        "Pole"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Mount",
+        "Dismount",
+        "Unknown"
+      ]
+    },
+    "category_detection": {
+      "type": "object",
+      "required": [
+        "detected_automatically",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "detected_automatically": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "moderate",
+            "low"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "identified_element": {
+      "type": "string"
+    },
+    "identification_confidence": {
+      "type": "string",
+      "enum": [
+        "declared_supported",
+        "declared_unconfirmed",
+        "moderate_evidence",
+        "low_tentative",
+        "unable_to_identify"
+      ]
+    },
+    "overall_assessment_status": {
+      "type": "string",
+      "enum": [
+        "ready_for_routine_review",
+        "closer_judge_review_recommended",
+        "limited_video_evidence",
+        "processing_failed"
+      ]
+    },
+    "judge_report": {
+      "type": "object",
+      "required": [
+        "A_performance_overview",
+        "B_element_identification",
+        "C_what_went_well",
+        "D_body_position_and_alignment",
+        "E_movement_control_and_balance",
+        "F_hold_analysis",
+        "G_possible_execution_faults",
+        "H_completion_and_landing",
+        "I_video_quality_and_limitations",
+        "J_overall_performance_summary"
+      ]
+    },
+    "positive_observations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "posture_observations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "movement_and_balance_observations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hold_observations": {
+      "type": "object"
+    },
+    "possible_faults": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "fault_id",
+          "title",
+          "description",
+          "timestamp_seconds",
+          "timestamp_label",
+          "time_window",
+          "cop_reference",
+          "visual_evidence_explanation",
+          "evidence_image_path",
+          "evidence_quality",
+          "confidence",
+          "human_verification_required"
+        ],
+        "properties": {
+          "fault_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "timestamp_seconds": {
+            "type": "number"
+          },
+          "timestamp_label": {
+            "type": "string"
+          },
+          "time_window": {
+            "type": "string"
+          },
+          "cop_reference": {
+            "type": "object",
+            "required": [
+              "document",
+              "criterion",
+              "related_rule",
+              "cop_page"
+            ]
+          },
+          "visual_evidence_explanation": {
+            "type": "string"
+          },
+          "evidence_image_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_quality": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "moderate",
+              "low"
+            ]
+          },
+          "human_verification_required": {
+            "type": "boolean",
+            "const": true
+          }
+        }
+      }
+    },
+    "timestamps": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "cop_references": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_paths": {
+      "type": "object",
+      "required": [
+        "annotated_video_path",
+        "evidence_images",
+        "research_dir"
+      ]
+    },
+    "video_quality_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overall_summary": {
+      "type": "object"
+    },
+    "human_verification_requirements": {
+      "type": "object",
+      "required": [
+        "human_judge_has_final_authority",
+        "ai_assigns_scores_or_deductions",
+        "review_priority",
+        "items_to_verify",
+        "decision"
+      ]
+    }
+  }
+}

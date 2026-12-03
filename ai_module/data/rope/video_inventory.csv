@@ -1,0 +1,9 @@
+video_id,filename,apparatus,action,observed_movement,cop_candidate,difficulty,label_status
+M01,full_turn_catch.mp4,Rope,Mount,Full Turn Catch,Full Turn Catch,C,provisional
+M03,jump_and_catch.mp4,Rope,Mount,Jump and Catch,Jump and Catch,A,provisional
+M06,jump_half_turn_straddle_l_shidi_climb_03.mp4,Rope,Mount,Jump to ½ Turn Straddle L; Shidi Climb 4 Steps,Jump to ½ Turn Straddle L; Shidi Climb 4 Steps,B; B,provisional
+D01,VID_20261128_073129_037 - Trim.mp4,Rope,Dismount,Cross Bajrang Back,Unverified,,provisional
+D02,VID_20261128_074625_705 - Trim.mp4,Rope,Dismount,Bajrang Back,Unverified,,provisional
+D04,VID_20261128_075249_608 - Trim.mp4,Rope,Dismount,Bajrang Back,Unverified,,provisional
+D06,VID_20261128_082100_805 - Trim.mp4,Rope,Dismount,Bajrang Back,Unverified,,provisional
+D07,WhatsApp Video 2026-11-30 at 3.48.30 PM - Trim.mp4,Rope,Dismount,Bajrang Back,Unverified,,provisional
