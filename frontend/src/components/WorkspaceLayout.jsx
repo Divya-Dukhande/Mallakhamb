@@ -8,7 +8,6 @@ import {
   Home,
   LayoutDashboard,
   Menu,
-  UserRound,
   X,
 } from "lucide-react";
 
@@ -94,18 +93,6 @@ function WorkspaceLayout({ title, breadcrumb, badgeText = "System Ready", childr
               );
             })}
           </nav>
-        </div>
-
-        <div className="mt-6 border-t border-white/15 pt-4">
-          <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/15">
-              <UserRound size={19} />
-            </div>
-            <div>
-              <p className="text-sm font-bold">Judge &amp; Researcher</p>
-              <p className="text-[11px] text-white/60">Decision-Support Mode</p>
-            </div>
-          </div>
         </div>
       </aside>
 
