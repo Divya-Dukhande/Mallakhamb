@@ -5,7 +5,6 @@ import AnalysisReport from "./pages/AnalysisReport";
 import ReviewsAndHistory from "./pages/ReviewsAndHistory";
 import PoseVisualization from "./pages/PoseVisualization";
 import DataAnalytics from "./pages/DataAnalytics";
-import ResearchInsights from "./pages/ResearchInsights";
 
 function App() {
   return (
@@ -18,7 +17,6 @@ function App() {
         <Route path="/analytics" element={<DataAnalytics />} />
         <Route path="/reviews" element={<ReviewsAndHistory key="reviews" mode="reviews" />} />
         <Route path="/history" element={<ReviewsAndHistory key="history" mode="history" />} />
-        <Route path="/research" element={<ResearchInsights />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

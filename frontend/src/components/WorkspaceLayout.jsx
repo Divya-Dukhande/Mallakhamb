@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   BarChart3,
-  BookOpen,
   ClipboardCheck,
   Eye,
   FileVideo,
@@ -19,7 +18,6 @@ const NAVIGATION = [
   { label: "Pose Visualization", icon: Eye, path: "/pose-visualization" },
   { label: "Data Analytics", icon: BarChart3, path: "/analytics" },
   { label: "Judge Review & History", icon: ClipboardCheck, path: "/reviews" },
-  { label: "Dataset & Research Insights", icon: BookOpen, path: "/research" },
 ];
 
 function WorkspaceLayout({ title, breadcrumb, badgeText = "System Ready", children }) {

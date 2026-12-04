@@ -8,7 +8,6 @@ import {
   CirclePlay,
   Dumbbell,
   FileVideo,
-  FlaskConical,
   Info,
   Loader2,
   ShieldCheck,
@@ -372,7 +371,7 @@ function VideoAnalysis() {
             </div>
 
             {/* Apparatus Selector */}
-            <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mb-5 grid grid-cols-1 gap-3">
               <button
                 type="button"
                 disabled={isBusy}
@@ -396,33 +395,6 @@ function VideoAnalysis() {
                 </div>
                 <span className="rounded-full bg-green-100 px-2.5 py-1 text-[10px] font-bold text-green-700">
                   Tested
-                </span>
-              </button>
-
-              <button
-                type="button"
-                disabled={isBusy}
-                onClick={() => {
-                  setApparatus("pole");
-                  setDeclaredElement("");
-                }}
-                className={`flex items-center justify-between rounded-xl border p-4 text-left transition ${
-                  apparatus === "pole"
-                    ? "border-amber-400 bg-amber-50/70 ring-1 ring-amber-200"
-                    : "border-[#EFE5DF] bg-white hover:border-amber-200"
-                }`}
-              >
-                <div>
-                  <p className="text-sm font-bold text-[#572B2C]">
-                    Pole Mallakhamb
-                  </p>
-                  <p className="mt-0.5 text-xs text-[#927B76]">
-                    Reference tables loaded; visual ID requires judge confirmation
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-800">
-                  <FlaskConical size={11} />
-                  Experimental
                 </span>
               </button>
             </div>
