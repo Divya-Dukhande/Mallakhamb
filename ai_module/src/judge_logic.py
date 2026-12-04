@@ -23,8 +23,9 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from cop_reference import lookup_cop_fault_reference, match_element
+from cop_reference import get_elements, lookup_cop_fault_reference, match_element
 from report_schema import SCHEMA_VERSION
+from rope_dismount_classifier import classify_rope_dismount, extract_dismount_features
 
 
 VISIBILITY_GOOD = 0.60
@@ -484,29 +485,78 @@ def _extract_motion_signals(
 
 
 def _resolve_action(requested_action: str, signals: dict[str, Any]) -> tuple[str, bool, str]:
-    """Resolve 'auto' into 'mount' or 'dismount' with clear rationale."""
+    """Resolve 'auto' into 'mount' or 'dismount' using multi-signal trajectory evidence."""
     req = requested_action.strip().lower()
     if req in ("mount", "dismount"):
         return req, False, f"Category '{req.title()}' was specified in video metadata/request."
 
-    if (
-        signals["net_vertical_shift"] <= -0.08
-        or signals["inversion_pct"] >= 12.0
-        or signals["vertical_drop"] > signals["vertical_rise"] + 0.06
-    ):
+    mount_score = 0.0
+    dismount_score = 0.0
+    reasons: list[str] = []
+
+    shift = float(signals.get("net_vertical_shift", 0.0))
+    rise = float(signals.get("vertical_rise", 0.0))
+    drop = float(signals.get("vertical_drop", 0.0))
+    early_y = float(signals.get("early_hip_y", 0.5))
+    late_y = float(signals.get("late_hip_y", 0.5))
+    inv_pct = float(signals.get("inversion_pct", 0.0))
+    landing_obs = bool(signals.get("landing_observed", False))
+
+    if shift <= -0.10:
+        dismount_score += 2.5
+        reasons.append("overall downward trajectory from apparatus toward the mat")
+    elif shift <= -0.04:
+        dismount_score += 1.0
+    elif shift >= 0.10:
+        mount_score += 2.5
+        reasons.append("overall upward progression onto the apparatus")
+    elif shift >= 0.04:
+        mount_score += 1.0
+
+    if drop >= rise + 0.08:
+        dismount_score += 2.0
+        reasons.append("dominant vertical descent")
+    elif rise >= drop + 0.08:
+        mount_score += 2.0
+        reasons.append("dominant vertical ascent")
+
+    if landing_obs:
+        dismount_score += 2.0
+        reasons.append("visible mat landing phase")
+
+    if early_y < 0.52 and late_y >= 0.58:
+        dismount_score += 1.5
+    elif early_y >= 0.58 and late_y < 0.52:
+        mount_score += 1.5
+
+    # Inversion is a supporting cue only; never overrides clear upward mount ascent
+    if inv_pct >= 12.0:
+        dismount_score += 1.0
+        if dismount_score > mount_score:
+            reasons.append("inverted release/flight phase")
+
+    if dismount_score > mount_score and dismount_score >= 2.5:
+        detail = ", ".join(reasons[:3]) if reasons else "descending trajectory and landing pattern"
         return (
             "dismount",
             True,
-            "Detected descending trajectory and/or upside-down release characteristic of a dismount.",
+            f"Auto-detected Dismount from multi-signal movement evidence ({detail}).",
         )
+
+    detail = ", ".join(reasons[:3]) if reasons else "upward movement onto the apparatus"
     return (
         "mount",
         True,
-        "Detected upward movement onto the apparatus characteristic of a mount.",
+        f"Auto-detected Mount from multi-signal movement evidence ({detail}).",
     )
 
 
-def _collect_visual_evidence(action: str, signals: dict[str, Any], apparatus: str = "Rope") -> list[str]:
+def _collect_visual_evidence(
+    action: str,
+    signals: dict[str, Any],
+    apparatus: str = "Rope",
+    dismount_features: dict[str, Any] | None = None,
+) -> list[str]:
     app_word = apparatus.strip().lower() or "rope"
     evidence: list[str] = []
     if action == "mount":
@@ -517,12 +567,22 @@ def _collect_visual_evidence(action: str, signals: dict[str, Any], apparatus: st
     else:
         if signals["vertical_drop"] >= 0.14 or signals["hip_range"] >= 0.20:
             evidence.append(f"Release from the {app_word} and downward descent toward the mat is visible.")
+        if dismount_features and dismount_features.get("pre_release_inverted_ratio", 0.0) >= 0.20:
+            evidence.append("Athlete began in an elevated inverted wrap/hold on the apparatus before release.")
         if signals["inverted_runs"]:
             evidence.append(
                 f"Upside-down (inverted) flight or body rotation is visible around {_describe_windows(signals['inverted_runs'], limit=1)}."
             )
+        if dismount_features and dismount_features.get("salto_detected"):
+            evidence.append("Complete aerial salto rotation was observed during the descent phase.")
+        if dismount_features and dismount_features.get("landing_observed"):
+            evidence.append("Mat landing and upright stabilization at the end of the descent were visible.")
 
-    if signals["turn_events"] >= 1:
+    effective_turns = max(
+        int(signals["turn_events"]),
+        int((dismount_features or {}).get("dismount_turn_events", 0)),
+    )
+    if effective_turns >= 1:
         evidence.append("Body turning or rotational orientation change is visible.")
     if signals["straddle_runs"]:
         evidence.append(
@@ -543,10 +603,11 @@ def _infer_cautious_rope_candidate(
     cop_elements: list[dict[str, Any]],
     signals: dict[str, Any],
     landmark_quality: dict[str, Any] | None,
+    dismount_features: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
     """
-    Attempt cautious, non-forced element identification for Rope mounts ONLY when
-    clear, distinctive visual evidence supports it. Never forces an identification.
+    Attempt cautious, non-forced element identification for Rope mounts (preserved
+    unchanged) and delegate Rope dismounts to the dedicated Dismount classifier.
     """
     if apparatus.strip().lower() != "rope":
         return None
@@ -554,7 +615,8 @@ def _infer_cautious_rope_candidate(
     if landmark_quality and not landmark_quality.get("sufficient_for_element_id", False):
         return None
     if signals["detection_coverage"] < 0.65 or signals["mean_visibility"] < 0.70:
-        return None
+        if action == "mount":
+            return None
 
     def find_el(substr: str) -> dict[str, Any] | None:
         s = substr.lower()
@@ -577,9 +639,16 @@ def _infer_cautious_rope_candidate(
             return {"element": find_el("full turn catch"), "confidence": "low_tentative"}
         if has_jump and signals["turn_events"] == 0 and not has_straddle:
             return {"element": find_el("jump & catch"), "confidence": "moderate_evidence"}
+        return None
 
-    # Rope dismounts have multiple salto/turn/grip variations that look similar in 2D;
-    # do not force a dismount element classification automatically.
+    if action == "dismount" and dismount_features is not None:
+        return classify_rope_dismount(
+            cop_elements=cop_elements,
+            features=dismount_features,
+            signals=signals,
+            landmark_quality=landmark_quality,
+        )
+
     return None
 
 
@@ -592,6 +661,7 @@ def _build_element_identification(
     cop_elements: list[dict[str, Any]],
     signals: dict[str, Any],
     landmark_quality: dict[str, Any] | None,
+    dismount_features: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     app_label = apparatus.strip().title()
     action_label = "Mount" if action == "mount" else "Dismount"
@@ -599,7 +669,12 @@ def _build_element_identification(
 
     matched_elements = [e for e in element_results if e.get("reference_match")]
     all_matched = len(element_results) > 0 and len(matched_elements) == len(element_results)
-    evidence_notes = _collect_visual_evidence(action, signals, apparatus=apparatus)
+    evidence_notes = _collect_visual_evidence(
+        action,
+        signals,
+        apparatus=apparatus,
+        dismount_features=dismount_features,
+    )
 
     tracking_ok = (
         signals["detection_coverage"] >= 0.55
@@ -659,19 +734,31 @@ def _build_element_identification(
         }
 
     # Unlabeled or unverified candidate: try cautious evidence-based match without forcing
-    inferred = _infer_cautious_rope_candidate(apparatus, action, cop_elements, signals, landmark_quality)
+    inferred = _infer_cautious_rope_candidate(
+        apparatus,
+        action,
+        cop_elements,
+        signals,
+        landmark_quality,
+        dismount_features=dismount_features,
+    )
     if inferred and inferred["element"] is not None:
         el = inferred["element"]
+        merged_evidence = list(dict.fromkeys(evidence_notes + list(inferred.get("evidence") or [])))
+        runner_up = inferred.get("runner_up")
+        uncertainty_note = (
+            "Suggested from 2D movement patterns; fine grip and exact Code of Points variation must be confirmed by the judge."
+        )
+        if runner_up:
+            uncertainty_note += f" Also verify against closely related variation '{runner_up}'."
         return {
             "identified_element": el["name"],
             "confidence": inferred["confidence"],
             "cop_difficulty_category": el["category"],
             "cop_page": str(el["cop_page"]),
             "action_type": action_type_str,
-            "visual_evidence": evidence_notes,
-            "uncertainty_note": (
-                "Suggested from 2D movement patterns; fine grip and exact Code of Points variation must be confirmed by the judge."
-            ),
+            "visual_evidence": merged_evidence,
+            "uncertainty_note": uncertainty_note,
             "explanation": (
                 f"Based on visible motion cues, this performance resembles '{el['name']}' "
                 f"(MFI Code of Points Category {el['category']}, p. {el['cop_page']}). "
@@ -1125,6 +1212,7 @@ def _build_timestamps(
     signals: dict[str, Any],
     faults: list[dict[str, Any]],
     apparatus: str = "Rope",
+    dismount_features: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     app_word = apparatus.strip().lower() or "rope"
     moments: list[dict[str, Any]] = [
@@ -1167,6 +1255,38 @@ def _build_timestamps(
                 "evidence_image_path": None,
             }
         )
+        if dismount_features and dismount_features.get("turn_timestamps"):
+            turn_t = float(dismount_features["turn_timestamps"][0])
+            if abs(turn_t - float(signals["peak_height_time"])) >= 0.25:
+                moments.append(
+                    {
+                        "key": "dismount_turn",
+                        "timestamp_seconds": round(turn_t, 2),
+                        "timestamp_label": _format_ts(turn_t),
+                        "title": "Rotational / Turn Phase",
+                        "description": "Body turning orientation change observed during dismount transition.",
+                        "category": "phase",
+                        "evidence_image_path": None,
+                    }
+                )
+        if (
+            dismount_features
+            and dismount_features.get("landing_observed")
+            and dismount_features.get("landing_arrival_time") is not None
+            and abs(float(dismount_features["landing_arrival_time"]) - float(signals["end_time"])) >= 0.45
+        ):
+            land_t = float(dismount_features["landing_arrival_time"])
+            moments.append(
+                {
+                    "key": "mat_landing",
+                    "timestamp_seconds": round(land_t, 2),
+                    "timestamp_label": _format_ts(land_t),
+                    "title": "Mat Landing Contact",
+                    "description": "Athlete completes downward descent and contacts the landing mat.",
+                    "category": "phase",
+                    "evidence_image_path": None,
+                }
+            )
 
     if signals["inverted_runs"]:
         inv = max(signals["inverted_runs"], key=lambda r: r["duration"])
@@ -1258,6 +1378,21 @@ def build_judge_review(
 
     # Refresh CoP elements if action was auto-resolved and caller supplied combined list
     filtered_cop_elements = cop_elements or []
+    if action_auto:
+        try:
+            filtered_cop_elements = get_elements(apparatus.lower(), action)
+        except Exception:
+            filtered_cop_elements = cop_elements or []
+
+    dismount_features: dict[str, Any] | None = None
+    if apparatus.lower() == "rope" and action == "dismount":
+        dismount_features = extract_dismount_features(
+            posture_df=posture_df,
+            movement_df=movement_df,
+            landmarks_df=landmarks_df,
+            signals=signals,
+            video_meta=video_meta,
+        )
 
     identification = _build_element_identification(
         apparatus=apparatus,
@@ -1268,6 +1403,7 @@ def build_judge_review(
         cop_elements=filtered_cop_elements,
         signals=signals,
         landmark_quality=landmark_quality,
+        dismount_features=dismount_features,
     )
 
     # Context-aware exclusions so normal movement mechanics are not treated as faults
@@ -1307,7 +1443,13 @@ def build_judge_review(
     possible_faults = _build_possible_faults(action, signals, filtered_fault_runs, landmark_quality)
     completion_section = _build_completion_and_landing(action, signals)
     quality_section = _build_quality_and_limitations(signals, landmark_quality, validation_result)
-    timestamps = _build_timestamps(action, signals, possible_faults, apparatus=apparatus)
+    timestamps = _build_timestamps(
+        action,
+        signals,
+        possible_faults,
+        apparatus=apparatus,
+        dismount_features=dismount_features,
+    )
 
     # Overall assessment status
     if not quality_section["sufficient_for_assessment"]:
